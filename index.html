@@ -146,7 +146,7 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
-      min-width: 36px;
+      min-width: 52px;
     }
 
     .skill-tags {
@@ -365,9 +365,10 @@
         </div>
       </div>
       <p class="intro">
-        NestJS·PostgreSQL 기반 백엔드와 EVM 블록체인 실무 경험을 바탕으로, Solana까지 확장해 개발하고 있습니다.
-        조회 시간 <strong>90초→15초</strong>, API 응답 <strong>1,596ms→273ms</strong> 개선 경험이 있습니다.
-        <br>새로운 환경과 기술 스택에 부딪히는 것을 두려워하지 않고, 직접 만들어보며 익혀가는 편입니다.
+        정부과제·공공기관 프로젝트에서 EVM·Fabric 기반 블록체인 서비스의 백엔드와 인프라를 구현해 왔습니다.
+        외부망이 차단된 환경에서 <strong>Private IPFS·Besu 네트워크를 직접 구축</strong>했고,
+        EVM 체인 데이터를 <strong>15초 이내에 조회</strong>하는 인덱싱 API 서버를 구현했습니다.
+        <br>NestJS·PostgreSQL 기반 백엔드를 개인 프로젝트로 다지며 Solana까지 범위를 넓히고 있습니다.
       </p>
     </header>
 
@@ -375,26 +376,33 @@
     <section>
       <div class="section-title">기술 스택</div>
       <div class="skill-row">
-        <span class="skill-label">주력</span>
+        <span class="skill-label">언어</span>
         <div class="skill-tags">
-          <span class="tag">JavaScript</span><span class="tag">Ethers.js</span>
+          <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Java</span><span class="tag">Solidity</span><span class="tag">Kotlin</span>
         </div>
       </div>
       <div class="skill-row">
-        <span class="skill-label">활용</span>
+        <span class="skill-label">백엔드</span>
         <div class="skill-tags">
-          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">NestJS</span>
-          <span class="tag">TypeORM</span><span class="tag">PostgreSQL</span><span class="tag">React</span>
-          <span class="tag">TypeScript</span><span class="tag">Solidity</span>
-          <span class="tag">Hardhat</span>
+          <span class="tag">NestJS</span><span class="tag">Spring Boot</span><span class="tag">TypeORM</span><span class="tag">PostgreSQL</span>
         </div>
       </div>
       <div class="skill-row">
-        <span class="skill-label">경험</span>
+        <span class="skill-label">블록체인</span>
         <div class="skill-tags">
-          <span class="tag">Hyperledger Besu</span><span class="tag">Private IPFS</span><span class="tag">Docker</span>
-          <span class="tag">AWS EC2</span><span class="tag">Kotlin</span>
-          <span class="tag">PM2</span><span class="tag">Anchor</span>
+          <span class="tag">Ethers.js</span><span class="tag">Hardhat</span><span class="tag">Hyperledger Besu</span><span class="tag">Private IPFS</span><span class="tag">Anchor</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">프론트</span>
+        <div class="skill-tags">
+          <span class="tag">React</span><span class="tag">Next.js</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">인프라</span>
+        <div class="skill-tags">
+          <span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">PM2</span>
         </div>
       </div>
     </section>
@@ -407,12 +415,12 @@
         <div class="card-header">
           <div>
             <div class="card-title">비아이매트릭스</div>
-            <div class="card-sub">풀스택 개발자 (블록체인, 정부과제)</div>
+            <div class="card-sub">블록체인 · 백엔드 개발 (정부과제)</div>
           </div>
           <span class="period">2025.02 — 2025.12</span>
         </div>
         <ul class="bullet-list">
-          <li>EVM 환경 인덱싱 구조 설계·구현 — 조회 시간 <span class="result-highlight">90초 → 15초 (83% 개선)</span></li>
+          <li>EVM 환경 인덱싱 구조 설계·구현 — 10,840건 데이터 <span class="result-highlight">15초 이내 조회</span></li>
           <li>GIS·헬스케어·제조 3개 도메인 PoC 구현 및 제주도 성과발표회 시연</li>
           <li>헬스케어 연합학습 실증용 클라이언트 앱 FedBlock 구현 (Android/Kotlin)</li>
           <li>블록체인 접근제어 스마트컨트랙트 구현 — 의용생체공학회 논문 기여</li>
@@ -423,7 +431,7 @@
         <div class="card-header">
           <div>
             <div class="card-title">주식회사 아키아카 (구 알엠소프트)</div>
-            <div class="card-sub">풀스택 개발자 (블록체인)</div>
+            <div class="card-sub">블록체인 · 백엔드 개발 (공공기관 NFT)</div>
           </div>
           <span class="period">2022.10 — 2024.08</span>
         </div>
@@ -453,7 +461,7 @@
         <div class="project-block">
           <div class="project-block-title">배경</div>
           <p class="project-block-content">
-            자사 인덱싱 기술은 Fabric 전용 구조로 EVM 환경에서 활용 불가. EVM 체인 데이터는 외부 RPC API를 반복 호출하는 방식으로 10,840건 조회 시 90초 이상 소요 — 트랜잭션을
+            자사 인덱싱 기술은 Fabric 전용 구조로 EVM 환경에서 활용 불가. EVM 체인 데이터를 외부 RPC API 반복 호출로 조회하면 대량 조회에 시간이 오래 걸려 — 트랜잭션을
             미리 저장·인덱싱해 빠르게 조회할 수 있는 구조 필요.
           </p>
         </div>
@@ -470,7 +478,7 @@
         <div class="project-block">
           <div class="project-block-title">성과</div>
           <ul class="bullet-list">
-            <li>조회 시간 <span class="result-highlight">90초 → 15초 미만 (83% 개선)</span> — 10,840건 데이터 기반 검증</li>
+            <li>10,840건 데이터 <span class="result-highlight">15초 이내 조회</span> 달성 — 실제 데이터 기반 검증</li>
           </ul>
         </div>
 
@@ -521,7 +529,6 @@
           <div class="project-block-title">성과 — 국립중앙과학관</div>
           <ul class="bullet-list">
             <li>Ethers.js 서버 사이드 지갑 자동 생성 — Web3 지식 없이 서비스 이용 가능한 UX 구현</li>
-            <li>Spring Boot 기반 CRUD REST API 8종 설계·개발</li>
             <li>React → Next.js 일부 마이그레이션, Three.js 3D 뷰어 구현</li>
           </ul>
         </div>
@@ -571,14 +578,14 @@
           <ul class="bullet-list">
             <li>데이터 적재 후 API 응답 1,596ms로 저하 — EXPLAIN ANALYZE로 exam_id 인덱스 누락(Sequential Scan) 확인</li>
             <li>SELECT 컬럼 최소화·쿼리 통합(2회→1회)·Connection Pool 설정·COUNT 캐싱 단계별 적용</li>
-            <li>API 응답 <span class="result-highlight">1,596ms → 273ms (83% 개선)</span></li>
+            <li>인덱스 설계와 애플리케이션 단 최적화로 API 응답 <span class="result-highlight">273ms</span> 확보</li>
           </ul>
         </div>
 
         <a class="velog-link"
           href="https://velog.io/@learnbuildgrow/API-%EC%9D%91%EB%8B%B5-%EC%86%8D%EB%8F%84-83-%EA%B0%9C%EC%84%A0-DB-%EC%9D%B8%EB%8D%B1%EC%8A%A4%EB%B6%80%ED%84%B0-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EC%B5%9C%EC%A0%81%ED%99%94%EA%B9%8C%EC%A7%80"
           target="_blank">
-          → Velog: API 응답 속도 83% 개선 과정
+          → Velog: DB 인덱스부터 애플리케이션까지, API 응답 속도 최적화 과정
         </a>
 
         <div class="tech-stack">
