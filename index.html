@@ -5,620 +5,81 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>한수연 — 풀스택·블록체인 개발자</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg: #f9f9f7;
-      --surface: #ffffff;
-      --text: #1a1a1a;
-      --text-secondary: #555;
-      --text-muted: #888;
-      --accent: #2563eb;
-      --accent-light: #eff6ff;
-      --border: #e5e5e0;
-      --tag-bg: #f0f0ec;
-      --radius: 8px;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Noto Sans KR', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      font-size: 15px;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 60px 24px 120px;
-    }
-
-    header {
-      margin-bottom: 56px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .name {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      line-height: 1.2;
-    }
-
-    .title-badge {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
-      background: var(--accent-light);
-      padding: 3px 10px;
-      border-radius: 20px;
-    }
-
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      align-items: flex-end;
-    }
-
-    .links a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-    }
-
-    .link-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      display: inline-block;
-      width: 52px;
-      text-align: right;
-      padding-right: 10px;
-      flex-shrink: 0;
-    }
-
-    .link-value {
-      display: inline-block;
-    }
-
-    .intro {
-      margin-top: 28px;
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      max-width: 700px;
-    }
-
-    section {
-      margin-bottom: 56px;
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 24px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--text);
-    }
-
-    .skill-row {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 10px;
-      align-items: baseline;
-      flex-wrap: wrap;
-    }
-
-    .skill-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      min-width: 52px;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      background: var(--tag-bg);
-      color: var(--text-secondary);
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-
-    .card {
-      padding: 0;
-      margin-bottom: 40px;
-    }
-
-    .card+.card {
-      border-top: 1px solid var(--border);
-      padding-top: 32px;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .card-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .period {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .bullet-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .bullet-list li {
-      font-size: 14px;
-      color: var(--text-secondary);
-      padding-left: 16px;
-      position: relative;
-      line-height: 1.65;
-    }
-
-    .bullet-list li::before {
-      content: '•';
-      position: absolute;
-      left: 0;
-      color: var(--text);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .project-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .project-block {
-      margin-bottom: 18px;
-    }
-
-    .project-block-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .project-block-content {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-
-    .role-box {
-      background: var(--accent-light);
-      border-left: 3px solid var(--accent);
-      padding: 12px 16px;
-      border-radius: 0 4px 4px 0;
-      margin-bottom: 18px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 20px 0;
-    }
-
-    .result-highlight {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
-      background: var(--accent-light);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .edu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .edu-item:last-child {
-      border-bottom: none;
-    }
-
-    .edu-name {
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .edu-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .edu-period {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .velog-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--accent);
-      text-decoration: none;
-      margin-top: 14px;
-    }
-
-    .velog-link:hover {
-      text-decoration: underline;
-    }
-
-    .intro p+p {
-      margin-top: 10px;
-    }
-    .sub-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 18px 0 10px;
-    }
-    .card-header+.sub-title {
-      margin-top: 0;
-    }
-    .project-lead {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-    .link-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 18px;
-      margin-top: 14px;
-      font-size: 12px;
-    }
-    .link-line a {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .link-line a:hover {
-      text-decoration: underline;
-    }
-    .link-line b {
-      font-size: 10px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-right: 6px;
-    }
-    @media (max-width: 600px) {
-      .header-top {
-        flex-direction: column;
-      }
-
-      .links {
-        align-items: flex-start;
-      }
-    }
-  </style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--text:#181818;--muted:#686868;--accent:#1b4b7c;--line:#e0e0e0;--soft:#f8f8f8}
+html{scroll-behavior:smooth}
+body{font-family:'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;background:#fff;color:var(--text);line-height:1.65;font-size:14px;-webkit-font-smoothing:antialiased}
+.page{max-width:820px;margin:0 auto;padding:56px 28px 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.name{font-size:40px;font-weight:800;line-height:1.15;letter-spacing:-1px}
+.role{margin-top:8px;font-size:15px;font-weight:700;color:var(--accent)}
+.contact{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:12px;align-items:baseline}
+.contact b{color:var(--accent);text-align:right;font-weight:700}
+.contact a{color:var(--text);text-decoration:none}
+.contact a:hover{text-decoration:underline}
+.intro p{margin-bottom:8px;font-size:14px}
+.intro strong{font-weight:700}
+h2{margin:34px 0 12px;font-size:21px;font-weight:700;color:var(--accent);letter-spacing:-.3px}
+.skills .row{display:flex;gap:16px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.skills .row:first-child{border-top:1px solid var(--line)}
+.skills .row b{min-width:120px;color:var(--accent);font-weight:700}
+.entry{padding:16px 0 4px}
+.entry+.entry{border-top:1px solid var(--line);margin-top:14px}
+.entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.entry-head h3{font-size:16.5px;font-weight:700;line-height:1.4}
+.date{font-size:12px;color:var(--muted);white-space:nowrap}
+.sub{margin:10px 0 6px;font-size:14px}
+.sub span{color:var(--muted);font-size:13px}
+.lead{margin:4px 0 8px}
+ul{list-style:none;margin:4px 0 6px}
+li{position:relative;padding-left:15px;margin-bottom:3px;line-height:1.6}
+li::before{content:'•';position:absolute;left:2px;color:var(--accent);font-weight:700}
+.tech{margin:6px 0 2px;font-size:12.5px;color:#404040}
+.tech b{color:var(--accent);font-weight:700;margin-right:2px}
+.tech a{color:var(--accent);text-decoration:none}
+.tech a:hover{text-decoration:underline}
+.sep{margin:0 8px;color:#a8a8a8}
+.tech.links span+.sep{margin:0 10px}
+.act{display:flex;justify-content:space-between;gap:16px;padding:6px 0;align-items:baseline}
+.act p{flex:1}
+.act .date{padding-top:2px}
+.edu .act{padding:5px 0}
+@media(max-width:600px){.contact{width:100%}.name{font-size:34px}.skills .row{flex-direction:column;gap:2px}.act{flex-direction:column;gap:0}}
+@media print{.page{padding:0}h2{break-after:avoid}.entry{break-inside:avoid}}
+</style>
 </head>
 
 <body>
-  <div class="container">
-    <!-- Header -->
+  <main class="page">
     <header>
-      <div class="header-top">
-        <div>
-          <div class="name">한수연</div>
-          <div class="title-badge">풀스택·블록체인 개발자 | Web3 Builder</div>
-        </div>
-        <div class="links">
-          <a href="mailto:hansuyeon.dev@gmail.com"><span class="link-label">Email</span><span
-              class="link-value">hansuyeon.dev@gmail.com</span></a>
-          <a href="https://github.com/HanSu-yeon" target="_blank"><span class="link-label">GitHub</span><span
-              class="link-value">github.com/HanSu-yeon</span></a>
-          <a href="https://velog.io/@learnbuildgrow" target="_blank"><span class="link-label">Blog</span><span
-              class="link-value">velog.io/@learnbuildgrow</span></a>
-        </div>
+      <div>
+        <div class="name">한수연</div>
       </div>
-      <div class="intro">
-        <p><strong>3년 3개월</strong> 경력의 풀스택·블록체인 개발자입니다. 공공기관 블록체인 시스템을 구축하고, 국가 R&amp;D 과제를 통해 블록체인 기술의 산업별 활용 가능성을 검증했습니다.</p>
-        <p>활성 사용자 2.3만 명 규모의 서비스를 개발·운영했으며, Solana 기반 RWA 플랫폼으로 Colosseum Frontier 해커톤 숏리스트에 선정됐습니다. Web3 온보딩 플랫폼과 업계 종사자 인터뷰 미디어를 만들며 생태계 활동에도 꾸준히 참여하고 있습니다.</p>
-        <p>관심 있는 분야는 직접 경험하고, 궁금한 것은 사람들을 만나 이야기를 들으며, 아이디어는 실제 서비스로 구현해 봅니다. 앞으로는 Web3 기술과 사람을 연결하고, 더 많은 사람들이 생태계에 참여할 수 있는 기회를 만드는 일을 하고 싶습니다.</p>
+      <div class="contact">
+        <b>Email</b><a href="mailto:hansuyeon.dev@gmail.com">hansuyeon.dev@gmail.com</a>
+        <b>GitHub</b><a href="https://github.com/HanSu-yeon" target="_blank" rel="noopener">github.com/HanSu-yeon</a>
+        <b>Blog</b><a href="https://velog.io/@learnbuildgrow" target="_blank" rel="noopener">velog.io/@learnbuildgrow</a>
       </div>
     </header>
+    <div class="intro"><p><strong>3년 3개월</strong> 경력의 풀스택·블록체인 개발자입니다. 공공기관 블록체인 시스템을 구축하고, 국가 R&amp;D 과제를 통해 블록체인 기술의 산업별 활용 가능성을 검증했습니다.</p><p>활성 사용자 2.3만 명 규모의 서비스를 개발·운영했으며, Solana 기반 RWA 플랫폼으로 Colosseum Frontier 해커톤 숏리스트에 선정됐습니다. Web3 온보딩 플랫폼과 업계 종사자 인터뷰 미디어를 만들며 생태계 활동에도 꾸준히 참여하고 있습니다.</p><p>관심 있는 분야는 직접 경험하고, 궁금한 것은 사람들을 만나 이야기를 들으며, 아이디어는 실제 서비스로 구현해 봅니다. 앞으로는 Web3 기술과 사람을 연결하고, 더 많은 사람들이 생태계에 참여할 수 있는 기회를 만드는 일을 하고 싶습니다.</p></div>
 
-    <!-- Skills -->
-    <section>
-      <div class="section-title">주요 기술</div>
-      <div class="skill-row">
-        <span class="skill-label">Frontend</span>
-        <div class="skill-tags"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Next.js</span></div>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Backend</span>
-        <div class="skill-tags"><span class="tag">Node.js</span><span class="tag">NestJS</span></div>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Database</span>
-        <div class="skill-tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span></div>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Infrastructure</span>
-        <div class="skill-tags"><span class="tag">AWS(EC2, S3, RDS)</span><span class="tag">Docker</span><span class="tag">Linux</span></div>
-      </div>
-    </section>
+    <h2>주요 기술</h2>
+    <div class="skills"><div class="row"><b>Frontend</b><span>TypeScript, JavaScript, React, Next.js</span></div><div class="row"><b>Backend</b><span>Node.js, NestJS</span></div><div class="row"><b>Database</b><span>PostgreSQL, MySQL</span></div><div class="row"><b>Infrastructure</b><span>AWS(EC2, S3, RDS), Docker, Linux</span></div></div>
 
-    <!-- Experience -->
-    <section>
-      <div class="section-title">경력</div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">다온랩스 | 대리</div>
-            
-          </div>
-          <span class="period">2026.06 — 현재</span>
-        </div>
-        <div class="sub-title">동아ST e-SCM 2단계 고도화 구축 <span style="font-weight:400;color:var(--text-muted)">(2026.07 – 2026.11)</span></div>
-        <ul class="bullet-list">
-          <li>i-MATRIX → i-AUD 기반 SCM 업무 시스템 전환 및 <strong>6개 업무 영역 화면 50개 개발</strong></li>
-          <li>테이블 중심 업무 화면을 KPI 카드·요약 지표·차트 기반 대시보드로 개선</li>
-          <li>차트·그리드 연동, 재고 위험도에 따른 색상 표시 등 데이터 시각화 기능 구현</li>
-          <li>재고 리스크·수요계획·품목별 현황·입고 일정 관리 기능 개발</li>
-          <li>Claude Code·i-AUD MCP를 활용한 화면 개발 및 기능 검증</li>
-        </ul>
-        <div class="tech-stack"><span class="tag">i-AUD</span><span class="tag">JavaScript</span></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">비아이매트릭스 | 전략사업본부 사원</div>
-            
-          </div>
-          <span class="period">2025.02 — 2025.12</span>
-        </div>
-        <div class="sub-title">IITP 국가 R&amp;D — 다양한 산업 분야 활용성 증대를 위한 분산 저장된 대규모 데이터 고속 분석 기술 개발 <span style="font-weight:400;color:var(--text-muted)">(2025.02 – 2025.12)</span></div>
-        <ul class="bullet-list">
-          <li>Hyperledger Fabric 인덱싱 코드 분석 및 Kaia(EVM)로 실증 범위 확장</li>
-          <li>제주 지역 실데이터 기반 블록체인 기술의 산업별 적용 가능성 검증</li>
-          <li>고속 인덱싱 API 연동을 통한 데이터 조회 성능 개선 및 GIS·헬스케어·제조 분야 실증 서비스 개발</li>
-          <li>국가 R&amp;D 성과발표회 산업별 블록체인 실증 서비스 시연</li>
-        </ul>
-        <div class="tech-stack"><span class="tag">Hyperledger Fabric</span><span class="tag">Kaia</span><span class="tag">React</span><span class="tag">Leaflet</span></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">아키아카 | 매니저</div>
-            
-          </div>
-          <span class="period">2022.10 — 2024.08</span>
-        </div>
-        <div class="sub-title">양천구 2023년도 중요기록물 전산화(DB) 사업 — 역사 기록물 NFT <span style="font-weight:400;color:var(--text-muted)">(2023.01 – 2023.06)</span></div>
-        <ul class="bullet-list">
-          <li>프라이빗 블록체인 기반 역사 기록물 NFT 발행·관리 기능 개발</li>
-          <li>Hyperledger Besu·Private IPFS 기반 온체인·오프체인 데이터 연동</li>
-        </ul>
-        <div class="sub-title">국립중앙과학관 정보시스템 클라우드 전환 및 고도화 사업 <span style="font-weight:400;color:var(--text-muted)">(2024.06 – 2024.08)</span></div>
-        <ul class="bullet-list">
-          <li>별도의 개인 지갑 연결 없이 NFT를 발급·관리할 수 있는 수탁형 지갑 구조 구현</li>
-          <li>Three.js 기반 3D NFT 뷰어 개발, Progressive Loading으로 로딩 경험 개선</li>
-          <li>NFT 서비스 공통 UI 구조 설계 및 공공기관 2개 사업에 적용</li>
-        </ul>
-        <div class="tech-stack"><span class="tag">Hyperledger Besu</span><span class="tag">Private IPFS</span><span class="tag">Solidity</span><span class="tag">Ethers.js</span><span class="tag">React</span><span class="tag">Three.js</span></div>
-      </div>
-    </section>
+    <h2>경력</h2>
+    <article class="entry"><div class="entry-head"><h3>다온랩스 | 대리</h3><span class="date">2026.06 – 현재</span></div><div class="sub"><strong>동아ST e-SCM 2단계 고도화 구축</strong> <span>(2026.07 – 2026.11)</span></div><ul><li>i-MATRIX → i-AUD 기반 SCM 업무 시스템 전환 및 <strong>6개 업무 영역 화면 50개 개발</strong></li><li>테이블 중심 업무 화면을 KPI 카드·요약 지표·차트 기반 대시보드로 개선</li><li>차트·그리드 연동, 재고 위험도에 따른 색상 표시 등 데이터 시각화 기능 구현</li><li>재고 리스크·수요계획·품목별 현황·입고 일정 관리 기능 개발</li><li>Claude Code·i-AUD MCP를 활용한 화면 개발 및 기능 검증</li></ul><div class="tech"><b>Tech</b> i-AUD, JavaScript</div></article><article class="entry"><div class="entry-head"><h3>비아이매트릭스 | 전략사업본부 사원</h3><span class="date">2025.02 – 2025.12</span></div><div class="sub"><strong>IITP 국가 R&amp;D — 다양한 산업 분야 활용성 증대를 위한 분산 저장된 대규모 데이터 고속 분석 기술 개발</strong> <span>(2025.02 – 2025.12)</span></div><ul><li>Hyperledger Fabric 인덱싱 코드 분석 및 Kaia(EVM)로 실증 범위 확장</li><li>제주 지역 실데이터 기반 블록체인 기술의 산업별 적용 가능성 검증</li><li>고속 인덱싱 API 연동을 통한 데이터 조회 성능 개선 및 GIS·헬스케어·제조 분야 실증 서비스 개발</li><li>국가 R&amp;D 성과발표회 산업별 블록체인 실증 서비스 시연</li></ul><div class="tech"><b>Tech</b> Hyperledger Fabric, Kaia, React, Leaflet</div></article><article class="entry"><div class="entry-head"><h3>아키아카 | 매니저</h3><span class="date">2022.10 – 2024.08</span></div><div class="sub"><strong>양천구 2023년도 중요기록물 전산화(DB) 사업 — 역사 기록물 NFT</strong> <span>(2023.01 – 2023.06)</span></div><ul><li>프라이빗 블록체인 기반 역사 기록물 NFT 발행·관리 기능 개발</li><li>Hyperledger Besu·Private IPFS 기반 온체인·오프체인 데이터 연동</li></ul><div class="sub"><strong>국립중앙과학관 정보시스템 클라우드 전환 및 고도화 사업</strong> <span>(2024.06 – 2024.08)</span></div><ul><li>별도의 개인 지갑 연결 없이 NFT를 발급·관리할 수 있는 수탁형 지갑 구조 구현</li><li>Three.js 기반 3D NFT 뷰어 개발, Progressive Loading으로 로딩 경험 개선</li><li>NFT 서비스 공통 UI 구조 설계 및 공공기관 2개 사업에 적용</li></ul><div class="tech"><b>Tech</b> Hyperledger Besu, Private IPFS, Solidity, Ethers.js, React, Three.js</div></article>
 
-    <!-- Projects -->
-    <section>
-      <div class="section-title">프로젝트</div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Rural Rest (루랄레스트)</div>
-            
-          </div>
-          <span class="period">2026.02 — 2026.05</span>
-        </div>
-        <p class="project-lead">농촌 빈집 숙박 예약 및 Solana 기반 RWA 투자 플랫폼 | 2인 팀 개발 후 단독 추가 개발</p>
-        <ul class="bullet-list">
-          <li><strong>Colosseum Frontier 해커톤 RWA 부문 숏리스트 선정</strong></li>
-          <li>Rust·Anchor 기반 RWA·DAO 온체인 프로그램 2종 개발 및 Devnet 배포</li>
-          <li>숙소 지분 토큰화·투자·배당 및 USDC 에스크로 기반 자동 정산 구현</li>
-          <li>숙박 예약·결제·호스트·관리자 기능과 온체인 투자 시스템 연동</li>
-          <li>글로벌 사용자를 위한 한/영 다국어 및 실시간 번역 채팅 구현</li>
-        </ul>
-        <div class="tech-stack"><span class="tag">Rust</span><span class="tag">Anchor</span><span class="tag">Solana</span><span class="tag">Token-2022</span><span class="tag">USDC</span><span class="tag">TypeScript</span><span class="tag">React Router 7</span><span class="tag">Privy</span><span class="tag">Helius</span><span class="tag">Turso</span><span class="tag">Drizzle</span></div>
-        <div class="link-line"><span><b>Demo</b><a href="https://rural-rest.vercel.app" target="_blank" rel="noopener">rural-rest.vercel.app</a></span><span><b>GitHub</b><a href="https://github.com/solmate30/rural-rest" target="_blank" rel="noopener">github.com/solmate30/rural-rest</a></span><span><b>Colosseum</b><a href="https://colosseum.com/arena/projects/rural-rest" target="_blank" rel="noopener">colosseum.com/arena/projects/rural-rest</a></span></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Chainery (체이너리)</div>
-            
-          </div>
-          <span class="period">2026.09 — 현재</span>
-        </div>
-        <p class="project-lead">Web3 학습·커리어·생태계 참여를 지원하는 온보딩 플랫폼 | Aidenteti Crew · 데이터 수집 및 서버 인프라 담당</p>
-        <ul class="bullet-list">
-          <li><strong>체인별 생태계 데이터 수집 파이프라인 설계·구현</strong>, GitHub·X·Luma 등 다양한 출처의 기술 업데이트·소식·행사 정보 자동 수집</li>
-          <li>LLM 기반 콘텐츠 분류·중요도 평가 및 중복 행사 병합 자동화</li>
-          <li>원문 출처 및 인용 정보를 제공하는 LLM 기반 콘텐츠 요약 기능 구현</li>
-          <li>Docker Compose 기반 멀티서비스 인프라 구축 및 Tailscale 기반 서버 접근 제어</li>
-        </ul>
-        <div class="tech-stack"><span class="tag">TypeScript</span><span class="tag">NestJS</span><span class="tag">Next.js</span><span class="tag">PostgreSQL(pgvector)</span><span class="tag">Redis</span><span class="tag">GraphDB</span><span class="tag">Docker</span><span class="tag">Tailscale</span><span class="tag">LLM API</span></div>
-        <div class="link-line"><span><b>Service</b><a href="https://chainery.app" target="_blank" rel="noopener">chainery.app</a></span></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">QKNOU (큐노)</div>
-            
-          </div>
-          <span class="period">2026.01 — 현재</span>
-        </div>
-        <p class="project-lead">방송통신대학교 기출문제 학습 서비스 | 팀 프로젝트 · 풀스택 개발 전담</p>
-        <ul class="bullet-list">
-          <li>서비스 개발·운영, <strong>9개월간 활성 사용자 2.3만 명 기록(GA4 기준)</strong></li>
-          <li>기출문제 학습·시험·암기 기능 및 AI 해설·튜터 구현</li>
-          <li>기출문제 데이터 수집·가공 및 학습 콘텐츠 관리</li>
-          <li>실제 이용자 피드백 기반 서비스 유지보수 및 기능 개선</li>
-        </ul>
-        <div class="tech-stack"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI API</span></div>
-        <div class="link-line"><span><b>Service</b><a href="https://qknou.kr" target="_blank" rel="noopener">qknou.kr</a></span></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">SEAL</div>
-            
-          </div>
-          <span class="period">2026.11 — 현재</span>
-        </div>
-        <p class="project-lead">위치 기반 디지털 타임캡슐 서비스 | 1인 개발·운영</p>
-        <ul class="bullet-list">
-          <li>서비스 기획·개발부터 <strong>앱인토스 출시 및 운영</strong>까지 전 과정 수행</li>
-          <li>지도 기반 인터랙티브 UI 및 위치 기반 디지털 타임캡슐 생성·열람 기능 구현</li>
-        </ul>
-        <div class="tech-stack"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">MapLibre GL</span><span class="tag">PostgreSQL</span></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Web3People (W3P)</div>
-            
-          </div>
-          <span class="period">2026.06 — 현재</span>
-        </div>
-        <p class="project-lead">Web3 업계 종사자의 커리어·생태계 경험을 공유하는 인터뷰 미디어 | 2인 사이드 프로젝트</p>
-        <ul class="bullet-list">
-          <li>인터뷰 미디어 공동 기획·운영, 인터뷰 대상 발굴·질문 기획 및 인터뷰 진행</li>
-        </ul>
-        <div class="link-line"><span><b>Service</b><a href="https://web3people.vercel.app" target="_blank" rel="noopener">web3people.vercel.app</a></span></div>
-      </div>
-    </section>
+    <h2>프로젝트</h2>
+    <article class="entry"><div class="entry-head"><h3>Rural Rest (루랄레스트)</h3><span class="date">2026.02 – 2026.05</span></div><p class="lead">농촌 빈집 숙박 예약 및 Solana 기반 RWA 투자 플랫폼 | 2인 팀 개발 후 단독 추가 개발</p><ul><li><strong>Colosseum Frontier 해커톤 RWA 부문 숏리스트 선정</strong></li><li>Rust·Anchor 기반 RWA·DAO 온체인 프로그램 2종 개발 및 Devnet 배포</li><li>숙소 지분 토큰화·투자·배당 및 USDC 에스크로 기반 자동 정산 구현</li><li>숙박 예약·결제·호스트·관리자 기능과 온체인 투자 시스템 연동</li><li>글로벌 사용자를 위한 한/영 다국어 및 실시간 번역 채팅 구현</li></ul><div class="tech"><b>Tech</b> Rust, Anchor, Solana, Token-2022, USDC, TypeScript, React Router 7, Privy, Helius, Turso, Drizzle</div><div class="tech links"><span><b>Demo</b> <a href="https://rural-rest.vercel.app" target="_blank" rel="noopener">rural-rest.vercel.app</a></span><span class="sep">·</span><span><b>GitHub</b> <a href="https://github.com/solmate30/rural-rest" target="_blank" rel="noopener">github.com/solmate30/rural-rest</a></span><span class="sep">·</span><span><b>Colosseum</b> <a href="https://colosseum.com/arena/projects/rural-rest" target="_blank" rel="noopener">colosseum.com/arena/projects/rural-rest</a></span></div></article><article class="entry"><div class="entry-head"><h3>Chainery (체이너리)</h3><span class="date">2026.09 – 현재</span></div><p class="lead">Web3 학습·커리어·생태계 참여를 지원하는 온보딩 플랫폼 | Aidenteti Crew · 데이터 수집 및 서버 인프라 담당</p><ul><li><strong>체인별 생태계 데이터 수집 파이프라인 설계·구현</strong>, GitHub·X·Luma 등 다양한 출처의 기술 업데이트·소식·행사 정보 자동 수집</li><li>LLM 기반 콘텐츠 분류·중요도 평가 및 중복 행사 병합 자동화</li><li>원문 출처 및 인용 정보를 제공하는 LLM 기반 콘텐츠 요약 기능 구현</li><li>Docker Compose 기반 멀티서비스 인프라 구축 및 Tailscale 기반 서버 접근 제어</li></ul><div class="tech"><b>Tech</b> TypeScript, NestJS, Next.js, PostgreSQL(pgvector), Redis, GraphDB, Docker, Tailscale, LLM API</div><div class="tech links"><span><b>Service</b> <a href="https://chainery.app" target="_blank" rel="noopener">chainery.app</a></span></div></article><article class="entry"><div class="entry-head"><h3>QKNOU (큐노)</h3><span class="date">2026.01 – 현재</span></div><p class="lead">방송통신대학교 기출문제 학습 서비스 | 팀 프로젝트 · 풀스택 개발 전담</p><ul><li>서비스 개발·운영, <strong>9개월간 활성 사용자 2.3만 명 기록(GA4 기준)</strong></li><li>기출문제 학습·시험·암기 기능 및 AI 해설·튜터 구현</li><li>기출문제 데이터 수집·가공 및 학습 콘텐츠 관리</li><li>실제 이용자 피드백 기반 서비스 유지보수 및 기능 개선</li></ul><div class="tech"><b>Tech</b> Next.js, TypeScript, NestJS, PostgreSQL, OpenAI API<span class="sep">·</span><b>Service</b> <a href="https://qknou.kr" target="_blank" rel="noopener">qknou.kr</a></div></article><article class="entry"><div class="entry-head"><h3>SEAL</h3><span class="date">2026.11 – 현재</span></div><p class="lead">위치 기반 디지털 타임캡슐 서비스 | 1인 개발·운영</p><ul><li>서비스 기획·개발부터 <strong>앱인토스 출시 및 운영</strong>까지 전 과정 수행</li><li>지도 기반 인터랙티브 UI 및 위치 기반 디지털 타임캡슐 생성·열람 기능 구현</li></ul><div class="tech"><b>Tech</b> Next.js, TypeScript, Three.js, MapLibre GL, PostgreSQL</div></article><article class="entry"><div class="entry-head"><h3>Web3People (W3P)</h3><span class="date">2026.06 – 현재</span></div><p class="lead">Web3 업계 종사자의 커리어·생태계 경험을 공유하는 인터뷰 미디어 | 2인 사이드 프로젝트</p><ul><li>인터뷰 미디어 공동 기획·운영, 인터뷰 대상 발굴·질문 기획 및 인터뷰 진행</li></ul><div class="tech links"><span><b>Service</b> <a href="https://web3people.vercel.app" target="_blank" rel="noopener">web3people.vercel.app</a></span></div></article>
 
-    <!-- Activities -->
-    <section>
-      <div class="section-title">대외활동</div>
-      <div class="card">
-        <div class="edu-item">
-          <div>
-            <div class="edu-name">Solana Startup Village Seoul S2</div>
-            <div class="edu-desc">Superteam Korea 빌더 프로그램에 Rural Rest로 참여, 생태계 빌더들과 교류하며 멘토링을 통한 Web3 제품 개발·피칭 경험</div>
-          </div>
-          <span class="edu-period">2026</span>
-        </div>
-        <div class="edu-item">
-          <div>
-            <div class="edu-name">Colosseum Frontier Hackathon</div>
-            <div class="edu-desc">Rural Rest 출품, RWA 부문 숏리스트 선정</div>
-          </div>
-          <span class="edu-period">2026.04 — 2026.05</span>
-        </div>
-        <div class="edu-item">
-          <div>
-            <div class="edu-name">글또 10기</div>
-            <div class="edu-desc">기술 글 작성 및 개발자 커뮤니티 활동</div>
-          </div>
-          <span class="edu-period">2024.10 — 2025.03</span>
-        </div>
-      </div>
-    </section>
+    <h2>대외활동</h2>
+    <div class="act"><p><strong>Solana Startup Village Seoul S2</strong> — Superteam Korea 빌더 프로그램에 Rural Rest로 참여, 생태계 빌더들과 교류하며 멘토링을 통한 Web3 제품 개발·피칭 경험</p><span class="date">2026</span></div><div class="act"><p><strong>Colosseum Frontier Hackathon</strong> — Rural Rest 출품, RWA 부문 숏리스트 선정</p><span class="date">2026.04 – 2026.05</span></div><div class="act"><p><strong>글또 10기</strong> — 기술 글 작성 및 개발자 커뮤니티 활동</p><span class="date">2024.10 – 2025.03</span></div>
 
-    <!-- Education -->
-    <section>
-      <div class="section-title">학력·교육·자격</div>
-      <div class="card">
-        <div class="edu-item"><div class="edu-name">한국방송통신대학교 컴퓨터과학과</div><span class="edu-period">2026.08 졸업 (4.0/4.5)</span></div>
-        <div class="edu-item"><div class="edu-name">제주한라대학교 호텔조리과</div><span class="edu-period">2018.08 졸업</span></div>
-        <div class="edu-item"><div class="edu-name">구름 ICT 올인원 Pass! 블록체인 프로젝트 마스터</div><span class="edu-period">2024.08 — 2024.10</span></div>
-        <div class="edu-item"><div class="edu-name">새싹 청년취업사관학교 클라우드 MSA 주니어 개발자 과정</div><span class="edu-period">2021.11 — 2022.05</span></div>
-        <div class="edu-item"><div class="edu-name">리눅스마스터 2급</div><span class="edu-period">2021.04</span></div>
-      </div>
-    </section>
-  </div>
+    <h2>학력·교육·자격</h2>
+    <div class="edu"><div class="act"><p><strong>한국방송통신대학교 컴퓨터과학과</strong></p><span class="date">2026.08 졸업 (4.0/4.5)</span></div><div class="act"><p><strong>제주한라대학교 호텔조리과</strong></p><span class="date">2018.08 졸업</span></div><div class="act"><p><strong>구름 ICT 올인원 Pass! 블록체인 프로젝트 마스터</strong></p><span class="date">2024.08 – 2024.10</span></div><div class="act"><p><strong>새싹 청년취업사관학교 클라우드 MSA 주니어 개발자 과정</strong></p><span class="date">2021.11 – 2022.05</span></div><div class="act"><p><strong>리눅스마스터 2급</strong></p><span class="date">2021.04</span></div></div>
+  </main>
 </body>
+
 </html>
